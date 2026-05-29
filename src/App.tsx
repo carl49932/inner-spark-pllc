@@ -16,8 +16,150 @@ import {
 } from 'lucide-react';
 import { Button, Section, Card, FadeIn } from './components/UI';
 
+const BACKGROUND_SPARKLES = [
+  { top: '3%', left: '8%', size: 10, color: 'text-gold', delay: '0s' },
+  { top: '6%', left: '85%', size: 12, color: 'text-deep-purple/60', delay: '0.5s' },
+  { top: '12%', left: '45%', size: 8, color: 'text-gold/80', delay: '1.2s' },
+  { top: '15%', left: '15%', size: 14, color: 'text-deep-purple/70', delay: '2s' },
+  { top: '22%', left: '78%', size: 10, color: 'text-gold', delay: '0.8s' },
+  { top: '28%', left: '12%', size: 12, color: 'text-deep-purple/60', delay: '1.5s' },
+  { top: '34%', left: '60%', size: 10, color: 'text-gold/90', delay: '0.3s' },
+  { top: '38%', left: '88%', size: 14, color: 'text-deep-purple/80', delay: '2.5s' },
+  { top: '42%', left: '25%', size: 8, color: 'text-gold/70', delay: '1s' },
+  { top: '46%', left: '70%', size: 12, color: 'text-deep-purple/50', delay: '1.8s' },
+  { top: '51%', left: '10%', size: 14, color: 'text-gold', delay: '0.7s' },
+  { top: '55%', left: '82%', size: 10, color: 'text-deep-purple/70', delay: '2.2s' },
+  { top: '60%', left: '40%', size: 12, color: 'text-gold/80', delay: '1.4s' },
+  { top: '65%', left: '18%', size: 8, color: 'text-deep-purple/60', delay: '0.9s' },
+  { top: '70%', left: '90%', size: 14, color: 'text-gold', delay: '2.8s' },
+  { top: '75%', left: '50%', size: 10, color: 'text-deep-purple/80', delay: '0.4s' },
+  { top: '78%', left: '5%', size: 12, color: 'text-gold/90', delay: '1.7s' },
+  { top: '83%', left: '75%', size: 10, color: 'text-deep-purple/60', delay: '2.1s' },
+  { top: '88%', left: '30%', size: 14, color: 'text-gold/80', delay: '1.1s' },
+  { top: '92%', left: '85%', size: 12, color: 'text-deep-purple/70', delay: '0.6s' },
+  { top: '96%', left: '15%', size: 8, color: 'text-gold', delay: '2.3s' },
+  { top: '8%', left: '25%', size: 10, color: 'text-deep-purple/50', delay: '1.1s' },
+  { top: '18%', left: '92%', size: 8, color: 'text-gold/90', delay: '0.2s' },
+  { top: '25%', left: '35%', size: 14, color: 'text-deep-purple/60', delay: '2.4s' },
+  { top: '30%', left: '70%', size: 12, color: 'text-gold/80', delay: '1.3s' },
+  { top: '36%', left: '20%', size: 10, color: 'text-deep-purple/70', delay: '0.8s' },
+  { top: '41%', left: '50%', size: 14, color: 'text-gold', delay: '1.9s' },
+  { top: '49%', left: '95%', size: 10, color: 'text-deep-purple/50', delay: '2.7s' },
+  { top: '53%', left: '30%', size: 8, color: 'text-gold/90', delay: '0.5s' },
+  { top: '58%', left: '65%', size: 12, color: 'text-deep-purple/80', delay: '1.6s' },
+  { top: '63%', left: '88%', size: 14, color: 'text-gold/60', delay: '2.9s' },
+  { top: '68%', left: '45%', size: 10, color: 'text-deep-purple/60', delay: '0.1s' },
+  { top: '73%', left: '12%', size: 12, color: 'text-gold', delay: '1.5s' },
+  { top: '81%', left: '60%', size: 8, color: 'text-deep-purple/70', delay: '2s' },
+  { top: '85%', left: '95%', size: 14, color: 'text-gold/80', delay: '0.7s' },
+  { top: '90%', left: '10%', size: 10, color: 'text-deep-purple/50', delay: '1.8s' },
+  { top: '94%', left: '55%', size: 12, color: 'text-gold', delay: '2.6s' }
+];
+
+const SparkleStar = ({ color, size, top, left, delay }: { color: string; size: number; top: string; left: string; delay: string; key?: React.Key }) => {
+  return (
+    <div 
+      className={`absolute pointer-events-none animate-twinkle ${color}`}
+      style={{ 
+        top, 
+        left, 
+        width: `${size}px`, 
+        height: `${size}px`, 
+        animationDelay: delay,
+        zIndex: 0 
+      }}
+    >
+      <svg className="w-full h-full" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+      </svg>
+    </div>
+  );
+};
+
+const FAQ_DATA = [
+  {
+    question: "Do you offer therapy in LeMars, Iowa?",
+    answer: "Yes! Inner Spark PLLC Therapy, Coaching, & Consulting is located at 22 Central Ave. SE., LeMars, Iowa 51031. We proudly serve individuals and families in LeMars, Sioux City, and the surrounding Northwest Iowa area."
+  },
+  {
+    question: "What is the difference between therapy and life coaching?",
+    answer: "Therapy focuses on emotional healing, mental health, and working through past trauma with a licensed mental health professional. Life coaching is forward-focused and non-clinical — it helps you gain clarity, build confidence, and create actionable plans for your future. At Inner Spark we offer both, so you can choose the support that fits where you are right now."
+  },
+  {
+    question: "Do you work with LGBTQIA+ individuals?",
+    answer: "Absolutely. Inner Spark PLLC is a fully affirming and inclusive practice. We warmly welcome LGBTQIA+ individuals, those exploring their identity, and erotically marginalized communities. You will always be met with respect, compassion, and zero judgment here."
+  },
+  {
+    question: "What is kink-informed therapy?",
+    answer: "Kink-informed care means our therapists understand and respect kink, BDSM, and non-traditional relationship structures without pathologizing them. We create a safe, non-judgmental space where all aspects of your identity and relationship style are welcomed and respected."
+  },
+  {
+    question: "Do you offer relationship and intimacy coaching?",
+    answer: "Yes. Our relationship and intimacy coaching helps individuals and couples renew passion, recover from sexual compassion fatigue, improve communication, and build deeper connection. We welcome all relationship structures and community backgrounds."
+  },
+  {
+    question: "Do you offer consulting for businesses and organizations?",
+    answer: "Yes. Therese Copple leads our consulting services, helping organizations develop wellness initiatives, educational programming, and strategic guidance. If you are looking to bring mental health awareness or wellness programming to your organization, we would love to connect."
+  },
+  {
+    question: "How do I get started with Inner Spark PLLC?",
+    answer: "Getting started is simple. Reach out to us by phone at 712 208 4005, email us at main.innersparkpllc@outlook.com, or fill out the contact form on this page. We will get back to you promptly and help you find the right service for your needs."
+  },
+  {
+    question: "Do you offer classes and workshops?",
+    answer: "Yes! Classes and workshops are coming soon. Join our mailing list to be the first to know about upcoming events, educational sessions, and group programming from Inner Spark PLLC."
+  }
+];
+
+const FAQItem = ({ question, answer }: { question: string; answer: string; key?: React.Key }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className="border-b border-lavender/30 last:border-0 py-4 transition-colors">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex justify-between items-center text-left py-2 gap-4 font-serif text-lg text-logo-navy font-semibold hover:text-deep-purple transition-colors focus:outline-none"
+      >
+        <span>{question}</span>
+        <motion.div
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.2 }}
+          className="text-deep-purple flex-shrink-0"
+        >
+          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </motion.div>
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <p className="pb-4 pt-2 text-slate-600 leading-relaxed text-sm whitespace-pre-line">
+              {answer}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const scrollToSection = (id: string) => {
+    // Services/About section is referenced as id='services' or we scroll to it directly
+    const targetId = id === 'about' ? 'services' : id;
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="min-h-screen sparkle-bg relative">
@@ -26,29 +168,59 @@ export default function App() {
       <div className="light-beam top-1/3 right-0" style={{ animationDelay: '-5s' }} />
       <div className="light-beam bottom-0 left-1/4" style={{ animationDelay: '-10s' }} />
 
+      {/* Dynamic Twinkling Background Sparkles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        {BACKGROUND_SPARKLES.map((sparkle, idx) => (
+          <SparkleStar 
+            key={idx}
+            color={sparkle.color}
+            size={sparkle.size}
+            top={sparkle.top}
+            left={sparkle.left}
+            delay={sparkle.delay}
+          />
+        ))}
+      </div>
+
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-warm-pink">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl font-bold text-deep-purple leading-none">Inner Spark</span>
-            </div>
+      <nav className="fixed top-0 w-full z-50 bg-[#FADADD] border-b border-warm-pink py-[4px]">
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center relative">
+          <div className="flex items-center relative">
+            <img 
+              src="https://github.com/carl49932/inner-spark-pllc/blob/main/ISbusinesscard.jpg?raw=true" 
+              alt="Inner Spark PLLC Logo" 
+              style={{ height: '110px', width: 'auto' }}
+              className="z-10"
+              referrerPolicy="no-referrer"
+            />
           </div>
           
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8">
-            {['Services', 'About', 'Team', 'Contact'].map((item) => (
+            {['Services', 'Team'].map((item) => (
               <a 
                 key={item} 
                 href={`#${item.toLowerCase()}`} 
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(item.toLowerCase());
+                }}
                 className="text-sm font-semibold text-logo-navy hover:text-deep-purple transition-colors"
               >
                 {item}
               </a>
             ))}
-            <Button variant="primary" className="py-2 px-6 text-sm">Book Now</Button>
+            <a 
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('contact');
+              }}
+            >
+              <Button className="py-2 px-6 text-sm">Contact</Button>
+            </a>
           </div>
-
+          
           {/* Mobile Menu Toggle */}
           <button className="md:hidden text-deep-purple" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             {isMenuOpen ? <X /> : <Menu />}
@@ -62,20 +234,33 @@ export default function App() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white border-b border-warm-pink overflow-hidden"
+              className="md:hidden bg-[#FADADD] border-b border-warm-pink overflow-hidden"
             >
               <div className="px-6 py-8 flex flex-col gap-6">
-                {['Services', 'About', 'Team', 'Contact'].map((item) => (
+                {['Services', 'Team'].map((item) => (
                   <a 
                     key={item} 
                     href={`#${item.toLowerCase()}`} 
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setIsMenuOpen(false);
+                      scrollToSection(item.toLowerCase());
+                    }}
                     className="text-lg font-semibold text-logo-navy"
                   >
                     {item}
                   </a>
                 ))}
-                <Button variant="primary" className="w-full">Book Now</Button>
+                <a 
+                  href="#contact" 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsMenuOpen(false);
+                    scrollToSection('contact');
+                  }}
+                >
+                  <Button className="w-full">Contact</Button>
+                </a>
               </div>
             </motion.div>
           )}
@@ -103,12 +288,12 @@ export default function App() {
             </h1>
             <FadeIn delay={0.3}>
               <p className="text-xl text-slate-600 mb-8 leading-relaxed max-w-lg">
-                You don't have to carry this alone. Inner Spark PLLC is a safe, judgment-free space where healing begins.
+                You don't have to carry this alone. Inner Spark PLLC Therapy, Coaching, & Consulting is a safe, judgment-free space where healing begins.
               </p>
             </FadeIn>
             <FadeIn delay={0.5}>
               <div className="flex flex-col gap-4 items-start">
-                <Button variant="primary">Take The First Step</Button>
+                <Button variant="primary" onClick={() => scrollToSection('contact')}>Take The First Step</Button>
                 <p className="text-sm italic text-logo-navy font-semibold flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-gold" />
                   Therapy as unique as you are... and where your Inner Spark is safe to grow
@@ -180,10 +365,10 @@ export default function App() {
         <div className="grid md:grid-cols-2 gap-16">
           <div className="space-y-12">
             {[
-              { title: "Therapy", desc: "Emotional healing, mental health support, and working through past trauma in a safe, licensed, professional environment." },
+              { title: "Therapy", desc: "Emotional healing, mental health support, and working through past trauma in a safe, professionally licensed environment." },
               { title: "Life Coaching", desc: "Gain clarity on personal goals, improve your mindset, achieve life balance. Perfect for career changes, becoming an empty nester, starting college, or navigating life transitions." },
-              { title: "Relationship & Intimacy Coaching", desc: "Renew your passion and Eros energy, recover from compassion fatigue, and problem solve ways to improve your intimate life. All communities welcome." },
-              { title: "Consulting", desc: "Personalized strategies and transformative guidance for individuals and organizations seeking lasting growth and success." }
+              { title: "Relationship & Intimacy Coaching", desc: "Renew your passion and Eros energy, recover from sexual compassion fatigue, and problem solve ways to improve your intimate life. All communities welcome." },
+              { title: "Consulting", desc: "Personalized strategies and transformative guidance for organizations and businesses seeking lasting growth and success." }
             ].map((service, idx) => (
               <FadeIn key={service.title} delay={idx * 0.15} direction="left">
                 <div>
@@ -198,7 +383,7 @@ export default function App() {
 
           <FadeIn direction="right" delay={0.4}>
             <div className="bg-lavender/40 p-10 rounded-3xl border border-lavender self-start shadow-sm hover:shadow-md transition-shadow">
-              <h3 className="text-2xl text-deep-purple mb-6 font-serif">Life Coaching & Consulting vs Therapy — What is the difference?</h3>
+              <h3 className="text-2xl text-deep-purple mb-6 font-serif">Life Coaching vs Therapy — What is the difference?</h3>
               <div className="space-y-6 text-slate-700">
                 <p>
                   Coaching and Consulting focus on personal growth, goal setting, and future success. Coaches help clients unlock potential, build strategies, and create actionable plans.
@@ -215,6 +400,24 @@ export default function App() {
         </div>
       </Section>
 
+      {/* SECTION 3.5: CLASSES & WORKSHOPS */}
+      <Section id="workshops" className="bg-soft-pink/30">
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="text-4xl text-logo-navy mb-4">Classes & Workshops</h2>
+          <p className="text-slate-600 mb-8">
+            Join our mailing list for updates on classes and workshops coming soon.
+          </p>
+          <form className="flex flex-col sm:flex-row gap-4 justify-center" onSubmit={(e) => e.preventDefault()}>
+            <input 
+              type="email" 
+              placeholder="Email Address" 
+              className="px-6 py-4 rounded-full bg-white border border-warm-pink focus:outline-none focus:border-deep-purple min-w-[280px] shadow-sm"
+            />
+            <Button variant="primary" className="whitespace-nowrap font-bold">Keep Me Updated</Button>
+          </form>
+        </div>
+      </Section>
+
       {/* SECTION 4: PROOF */}
       <Section id="team" className="bg-warm-pink/20">
         <div className="text-center mb-16">
@@ -227,25 +430,43 @@ export default function App() {
             {
               name: "Frankie Konz",
               creds: "MS., LMHC, CSTIP, STITC",
-              role: "Licensed therapist and coach",
+              title: "Co-Founder | Therapist | Life Coach | Sex Educator",
+              img: "https://github.com/carl49932/inner-spark-pllc/blob/main/IMG_2225.jpeg?raw=true",
+              bio: [
+                "Frankie Konz is a co-founder of Inner Spark PLLC Therapy, Coaching, & Consulting and a licensed therapist, life coach, and sex educator with over a decade of experience supporting individuals in personal growth and healing. She holds a Bachelor's degree in Psychology from Ashford University and a Master's degree in Counseling from Grand Canyon University, along with advanced training through The Modern Sex Therapy Institutes.",
+                "Frankie specializes in working with women, LGBTQIA+ individuals, trauma recovery, intimacy and relationship concerns, and kink-informed care. She is deeply committed to supporting erotically marginalized communities and approaches her work through a trauma-informed, culturally responsive, and empowerment-based lens.",
+                "Her work centers on creating a safe, validating space where clients feel seen and heard. Frankie collaborates closely with individuals to strengthen self-compassion, deepen identity awareness, and build meaningful connections with themselves and others."
+              ]
             },
             {
-              name: "Therese (Teri) Copple",
+              name: "Therese Copple",
               creds: "MSCC, LMHC, C-Pd",
-              role: "Licensed therapist and coach",
+              title: "Co-Founder | Licensed Therapist | Life Coach | Consultant",
+              img: "https://github.com/carl49932/inner-spark-pllc/blob/main/2F7C7C67-CA1D-48EC-A8DE-9BE811BFAE4E.png?raw=true",
+              bio: [
+                "Therese Copple is a licensed therapist, life coach, consultant, and co-founder of Inner Spark PLLC Therapy, Coaching, & Consulting. She holds a Master's degree in Clinical Counseling and brings over a decade of experience guiding individuals, organizations, and communities through transformation, growth, and meaningful change.",
+                "In her clinical work, Therese provides thoughtful, ethically grounded mental health care, supporting emotional healing and overall wellbeing. As a life coach, she offers a forward-focused, non-clinical approach designed to cultivate clarity, confidence, and purposeful momentum.",
+                "Therese also collaborates with organizations to develop and deliver refined wellness initiatives, educational programming, and strategic guidance. Across all areas of her work, she is dedicated to creating elevated, inclusive spaces where insight deepens, strengths are reclaimed, and authentic alignment becomes possible."
+              ]
             }
           ].map((member, idx) => (
             <Card key={member.name} delay={idx * 0.2} className="flex flex-col items-center text-center border-lavender/30">
-              <div className="w-48 h-48 rounded-full bg-lavender flex items-center justify-center mb-6 border-4 border-white shadow-md relative group">
-                <Users className="w-24 h-24 text-deep-purple/20" />
-                <div className="absolute inset-0 flex items-center justify-center bg-deep-purple/5 opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
-                  <span className="text-xs font-bold text-deep-purple uppercase tracking-widest">Photo Coming Soon</span>
-                </div>
+              <div className="w-48 h-48 rounded-full overflow-hidden mb-6 border-4 border-white shadow-md relative">
+                <img 
+                  src={member.img} 
+                  alt={member.name} 
+                  className="w-full h-full object-cover" 
+                  referrerPolicy="no-referrer" 
+                />
               </div>
               <h3 className="text-2xl text-logo-navy mb-1">{member.name}</h3>
               <p className="text-deep-purple font-semibold text-sm mb-2">{member.creds}</p>
-              <p className="text-slate-600 mb-2">{member.role}</p>
-              <span className="text-[10px] font-bold text-deep-purple/40 uppercase tracking-widest">Photo Coming Soon</span>
+              <p className="text-logo-navy/80 font-bold text-sm mb-1">{member.title}</p>
+              <div className="space-y-4 text-slate-600 text-left text-sm max-w-xl mx-auto leading-relaxed mt-4">
+                {member.bio.map((para, paraIdx) => (
+                  <p key={paraIdx}>{para}</p>
+                ))}
+              </div>
             </Card>
           ))}
         </div>
@@ -286,6 +507,23 @@ export default function App() {
               </div>
             </Card>
           ))}
+        </div>
+      </Section>
+
+      {/* FAQ SECTION */}
+      <Section id="faq" className="bg-[#FADADD]/15">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl text-logo-navy mb-4">Frequently Asked Questions</h2>
+            <p className="text-deep-purple italic font-medium">Answers to help you on your journey</p>
+          </div>
+          <Card className="p-8 border-lavender/30 bg-white/80 backdrop-blur-sm shadow-sm relative z-10">
+            <div className="divide-y divide-lavender/20">
+              {FAQ_DATA.map((faq, idx) => (
+                <FAQItem key={idx} question={faq.question} answer={faq.answer} />
+              ))}
+            </div>
+          </Card>
         </div>
       </Section>
 
@@ -360,15 +598,19 @@ export default function App() {
       <footer className="py-12 px-6 border-t border-warm-pink mt-20 bg-white/40">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex items-center gap-2">
-            <Sparkles className="text-gold w-5 h-5" />
-            <span className="font-serif text-xl font-bold text-deep-purple">Inner Spark PLLC</span>
+            <img 
+              src="https://github.com/carl49932/inner-spark-pllc/blob/main/ISbusinesscard.jpg?raw=true"
+              alt="Inner Spark PLLC Logo"
+              style={{ height: '80px', width: 'auto' }}
+              referrerPolicy="no-referrer"
+            />
           </div>
           <p className="text-sm text-slate-600 text-center md:text-left max-w-md font-medium">
             Our mission is to empower individuals and organizations to unlock their full potential by igniting the spark of purpose, clarity and self discovery.
           </p>
           <div className="flex flex-col items-center md:items-end gap-2">
             <span className="text-xs text-logo-navy font-bold tracking-wider uppercase">Therapy, Coaching, & Consulting</span>
-            <span className="text-[10px] text-slate-400">© 2024 Inner Spark PLLC. All rights reserved.</span>
+            <span className="text-[10px] text-slate-400">© 2024 Inner Spark PLLC Therapy, Coaching, & Consulting. All rights reserved.</span>
           </div>
         </div>
       </footer>
