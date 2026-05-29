@@ -10,9 +10,9 @@ export const Button: React.FC<ButtonProps> = ({ variant = 'primary', children, c
   const baseStyles = "px-8 py-3 rounded-full font-medium transition-all duration-300 transform shadow-sm hover:shadow-md relative overflow-hidden group";
   
   const variants = {
-    primary: "bg-[#D8B4FE] text-logo-navy hover:bg-[#C084FC]",
+    primary: "bg-[#C084FC] text-white hover:bg-[#A855F7]",
     secondary: "bg-white text-deep-purple hover:bg-lavender",
-    outline: "border-2 border-[#D8B4FE] text-logo-navy hover:bg-[#D8B4FE]"
+    outline: "border-2 border-[#C084FC] text-logo-navy hover:bg-[#C084FC]"
   };
 
   return (
