@@ -606,7 +606,30 @@ export default function App() {
               </div>
             </div>
 
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4" onSubmit={async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    name: form[0].value,
+    email: form[1].value,
+    message: form[2].value
+  };
+  try {
+    const res = await fetch('https://formspree.io/f/mnjyzyan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      alert('Thank you! We will be in touch soon.');
+      form.reset();
+    } else {
+      alert('Something went wrong. Please call us at 712 208 4005.');
+    }
+  } catch {
+    alert('Something went wrong. Please call us at 712 208 4005.');
+  }
+}}>
               <div className="grid grid-cols-2 gap-4">
                 <input type="text" placeholder="Name" className="px-6 py-4 rounded-2xl bg-white border border-warm-pink focus:outline-none focus:border-deep-purple" />
                 <input type="email" placeholder="Email" className="px-6 py-4 rounded-2xl bg-white border border-warm-pink focus:outline-none focus:border-deep-purple" />
