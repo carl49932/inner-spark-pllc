@@ -456,6 +456,7 @@ export default function App() {
                   src={member.img} 
                   alt={member.name} 
                   className="w-full h-full object-cover" 
+                  style={{ objectPosition: 'center 0%' }}
                   referrerPolicy="no-referrer" 
                 />
               </div>
@@ -494,16 +495,39 @@ export default function App() {
         </div>
         <div className="grid md:grid-cols-3 gap-8">
           {[
-            "Inner Spark helped me find clarity when I felt completely lost. The environment is so warm and welcoming.",
-            "Frankie's approach to coaching changed my career trajectory. I finally feel in control of my future.",
-            "I've never felt more understood in a therapy session. Truly a safe space for healing."
-          ].map((quote, idx) => (
+            {
+              quote: "Inner Spark helped me find clarity when I felt completely lost. The environment is so warm and welcoming.",
+              name: "Sarah M.",
+              role: "Therapy Client",
+              img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop"
+            },
+            {
+              quote: "Frankie's approach to coaching changed my career trajectory. I finally feel in control of my future.",
+              name: "Marcus T.",
+              role: "Life Coaching Client",
+              img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop"
+            },
+            {
+              quote: "I've never felt more understood in a therapy session. Truly a safe space for healing.",
+              name: "Elena R.",
+              role: "Coaching Client",
+              img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop"
+            }
+          ].map((item, idx) => (
             <Card key={idx} delay={idx * 0.15} className="relative border-lavender/20">
               <Quote className="absolute top-4 right-4 text-lavender w-10 h-10 opacity-50" />
-              <p className="text-slate-700 italic leading-relaxed mb-6">"{quote}"</p>
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-lavender"></div>
-                <span className="text-sm font-bold text-deep-purple">Satisfied Client</span>
+              <p className="text-slate-700 italic leading-relaxed mb-6">"{item.quote}"</p>
+              <div className="flex items-center gap-3">
+                <img 
+                  src={item.img} 
+                  alt={item.name} 
+                  className="w-10 h-10 rounded-full object-cover shadow-sm bg-lavender"
+                  referrerPolicy="no-referrer"
+                />
+                <div>
+                  <h4 className="text-sm font-bold text-logo-navy">{item.name}</h4>
+                  <span className="text-xs text-deep-purple font-medium">{item.role}</span>
+                </div>
               </div>
             </Card>
           ))}
